@@ -1,0 +1,41 @@
+name: Build StemPilot APK
+
+on:
+  push:
+    branches: [stempilot-apk-build]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Restore StemPilot source
+        run: |
+          base64 -d stempilot-source.b64 > StemPilot-source.zip
+          unzip -q StemPilot-source.zip
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Install Android SDK 35
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Build debug APK
+        working-directory: StemPilot
+        run: gradle :app:assembleDebug --stacktrace
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: StemPilot-v0.1-beta
+          path: StemPilot/app/build/outputs/apk/debug/app-debug.apk
