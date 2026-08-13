@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Absurd Accessibility</string>
+    <string name="accessibility_service_description">Runs Absurd Accessibility modes such as Boxes. Boxes repeatedly divides and zooms the screen until a precise target point is selected.</string>
+</resources>
